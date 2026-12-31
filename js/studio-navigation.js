@@ -1,1 +1,22 @@
-(()=>{'use strict';const picker=document.getElementById('studio-page');if(picker){const path=location.pathname;const match=[...picker.options].filter(o=>o.value!=='/'&&path.startsWith(o.value)).sort((a,b)=>b.value.length-a.value.length)[0];picker.value=match?match.value:'/';picker.addEventListener('change',()=>{location.assign(picker.value);});}if(location.pathname==='/'||location.pathname==='/index.html'){if(location.hash==='#contact'||location.hash==='#about')location.replace('/about/'+(location.hash==='#contact'?'#contact':''));}})();
+(() => {
+  'use strict';
+  const path = location.pathname;
+  const nav = document.querySelector('.studio-nav');
+  if (nav) {
+    const links = [...nav.querySelectorAll('a')];
+    links.forEach((link) => {
+      const href = link.getAttribute('href') || '';
+      if (href.includes('#')) return;
+      const current =
+        href === '/'
+          ? path === '/' || path === '/index.html'
+          : path === href || path.startsWith(href);
+      if (current) link.setAttribute('aria-current', 'page');
+    });
+  }
+  if (path === '/' || path === '/index.html') {
+    if (location.hash === '#contact' || location.hash === '#about') {
+      location.replace('/about/' + (location.hash === '#contact' ? '#contact' : ''));
+    }
+  }
+})();

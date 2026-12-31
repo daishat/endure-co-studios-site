@@ -53,6 +53,16 @@ Wait until the GitHub Pages version works first. Then add your custom domain in:
 
 Your domain provider will also need DNS records pointing to GitHub Pages. Do that only after the GitHub Pages preview works.
 
+## The Aware play link
+
+The homepage and The Aware story page share one play URL.
+
+1. Open `js/the-aware.js`
+2. Change `THE_AWARE_PLAY_URL`
+3. Until the interactive story is live, leave it as `/stories/the-aware/`
+
+The buttons also keep that story-page address as a fallback if JavaScript is off.
+
 ## Important
 
 The contact forms currently use `mailto:`. They open the visitor's email program.
